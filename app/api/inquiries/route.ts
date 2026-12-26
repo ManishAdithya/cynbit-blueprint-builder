@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
   const { answers, contact } = parsed.data;
   const now = new Date();
-  const brief = writeBrief(answers, createBlueprint(answers, now));
+  const brief = writeBrief(answers, createBlueprint(answers, now), contact.note);
   const reference = `BP-${now.toISOString().slice(2, 10).replaceAll("-", "")}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
 
   // Without a webhook (as in the public demo) nothing is stored or sent, and the UI says so.

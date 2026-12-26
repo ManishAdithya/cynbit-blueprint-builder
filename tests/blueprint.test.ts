@@ -49,6 +49,18 @@ describe("package choice", () => {
   });
 });
 
+describe("explanation", () => {
+  it("does not claim the lowest total when another package might start lower", () => {
+    const b = plan({ goal: "website", pages: 7 });
+    expect(b.alternatives[0].low).toBeLessThan(b.recommended!.low);
+    expect(b.why).toContain("Launch Website could start lower, but extra pages could take it to ₹10,999.");
+  });
+
+  it("claims the lowest total only when it is true", () => {
+    expect(plan({ goal: "website", pages: 3 }).why).toContain("The lowest total");
+  });
+});
+
 describe("estimate", () => {
   it("adds the extras that the live form leaves out of its total", () => {
     const b = plan({ goal: "website", pages: 7, needs: ["analytics", "cms", "payments"] });

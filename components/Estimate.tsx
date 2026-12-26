@@ -37,7 +37,7 @@ export function Estimate({ blueprint }: { blueprint: Blueprint | null }) {
         {blueprint.care && (
           <div className="flex justify-between gap-4 py-2.5">
             <dt>{blueprint.care.name}, after launch</dt>
-            <dd className="text-right font-semibold tabular-nums">{rupee(blueprint.care.monthly)} a month</dd>
+            <dd className="text-right font-semibold whitespace-nowrap tabular-nums">{rupee(blueprint.care.monthly)} a month</dd>
           </div>
         )}
       </dl>

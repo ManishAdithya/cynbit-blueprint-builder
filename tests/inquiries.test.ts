@@ -27,6 +27,12 @@ describe("POST /api/inquiries", () => {
     expect(data.delivered).toBe(false);
   });
 
+  it("includes the client's note in the brief", async () => {
+    vi.stubEnv("INQUIRY_WEBHOOK_URL", "");
+    const res = await send({ answers: { goal: "ai" }, contact: { ...contact, note: "We use Tally." } });
+    expect((await res.json()).brief).toContain("Note from the client\nWe use Tally.");
+  });
+
   it("ignores a price sent by the client", async () => {
     vi.stubEnv("INQUIRY_WEBHOOK_URL", "");
     const res = await send({ answers: { goal: "webapp", low: 1, total: 1 }, contact, total: 1 });

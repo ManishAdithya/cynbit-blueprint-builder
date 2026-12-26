@@ -29,7 +29,7 @@ export const PACKAGES: Record<PackageId, Package> = {
     launchPrice: 4999,
     regularPrice: 9999,
     pages: 3,
-    summary: "Up to 3 pages, contact form, WhatsApp link and basic SEO.",
+    summary: "up to 3 pages, contact form, WhatsApp link and basic SEO.",
   },
   business: {
     id: "business",
@@ -37,7 +37,7 @@ export const PACKAGES: Record<PackageId, Package> = {
     launchPrice: 9999,
     regularPrice: 17999,
     pages: 7,
-    summary: "Up to 7 pages, customised design, analytics and basic integrations.",
+    summary: "up to 7 pages, customised design, analytics and basic integrations.",
   },
   pro: {
     id: "pro",
@@ -45,14 +45,14 @@ export const PACKAGES: Record<PackageId, Package> = {
     launchPrice: 19999,
     regularPrice: 29999,
     pages: 12,
-    summary: "Up to 12 pages, CMS, advanced SEO, analytics and advanced animations.",
+    summary: "up to 12 pages, CMS, advanced SEO, analytics and advanced animations.",
   },
   store: {
     id: "store",
     name: "E-commerce Website",
     launchPrice: 24999,
     regularPrice: 39999,
-    summary: "Up to 25 products, cart, checkout, payment gateway and order management.",
+    summary: "up to 25 products, cart, checkout, payment gateway and order management.",
   },
   webapp: {
     id: "webapp",
@@ -60,7 +60,7 @@ export const PACKAGES: Record<PackageId, Package> = {
     launchPrice: 35000,
     regularPrice: 59999,
     openEnded: true,
-    summary: "Custom frontend and backend, database, logins, admin dashboard and APIs.",
+    summary: "custom frontend and backend, database, logins, admin dashboard and APIs.",
   },
 };
 

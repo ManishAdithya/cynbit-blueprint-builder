@@ -171,6 +171,10 @@ function explain(a: Answers, pick: Option | null, others: Option[], rejected: Re
   if (!pick) return "Cynbit doesn't publish prices for this work, so the team scopes it with you on a call.";
   if (a.goal === "store") return "Cart, checkout, payments and order management are already part of this package.";
   if (a.goal === "webapp") return "Logins, a database, an admin dashboard and APIs are already part of this package.";
+  const maybeCheaper = others.find((o) => o.low < pick.low);
+  if (maybeCheaper) {
+    return `Covers everything you picked at a steadier price. ${maybeCheaper.name} could start lower, but extra pages could take it to ${formatRange({ low: maybeCheaper.high, high: maybeCheaper.high, openEnded: maybeCheaper.openEnded })}.`;
+  }
   if (others.length) return "The lowest total that covers everything you picked, extras included.";
   if (rejected.length) return "The only package that covers everything you picked.";
   return "Covers everything you picked.";
@@ -194,10 +198,11 @@ export function describeScope(a: Answers): string[] {
 }
 
 /** What the sales team receives: everything needed to prepare for the first call. */
-export function writeBrief(a: Answers, b: Blueprint): string {
+export function writeBrief(a: Answers, b: Blueprint, note = ""): string {
   const out = [`Project: ${GOALS[a.goal].label}`, `Timing: ${TIMING[a.timing]}`, "", "Scope"];
   const scope = describeScope(a);
   out.push(...(scope.length ? scope : ["To be discussed"]).map((s) => `- ${s}`), "");
+  if (note) out.push("Note from the client", note, "");
 
   if (b.recommended) {
     out.push(`Suggested package: ${b.recommended.name}`, b.why, "", "Estimate");

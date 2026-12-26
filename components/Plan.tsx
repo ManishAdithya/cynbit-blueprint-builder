@@ -28,7 +28,7 @@ export function Plan({ answers, blueprint }: { answers: Answers; blueprint: Blue
             </li>
           ))}
         </ul>
-        {pick && <p className="mt-3 text-soft">{pick.summary}</p>}
+        {pick && <p className="mt-3 text-soft">{pick.name} includes: {pick.summary}</p>}
       </div>
 
       {others.length > 0 && (

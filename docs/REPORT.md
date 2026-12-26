@@ -77,8 +77,8 @@ tests/                      Pricing and API tests
 ```
 
 - **The server doesn't trust the browser's price.** The API accepts answers only and calculates the estimate again with the same code. A request with an added `total: 1` still returns the correct figure.
-- **Links contain no personal details.** A shared link holds the project answers only. Broken or edited links open an empty builder.
-- **Delivery is one setting.** Set `INQUIRY_WEBHOOK_URL` and each brief is posted to a CRM, Slack or email service. If delivery fails, the client is told and can try again.
+- **Links contain no personal details.** A shared link holds the project answers only. Broken links open an empty builder.
+- **Delivery is one setting.** Set `INQUIRY_WEBHOOK_URL` and each brief is posted as JSON to a CRM or automation tool. If delivery fails, the client is told and can try again.
 - **Accessibility is built in.** It uses native radios, checkboxes and labels. Focus moves to each new step and to the first field with an error, and estimate changes are announced to screen readers.
 
 ## Results

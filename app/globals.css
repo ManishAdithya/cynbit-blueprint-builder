@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Colours and typefaces match cynbit.in, so the builder can drop into the live site. */
+@theme {
+  --color-page: #f7fafa;
+  --color-field: #eff4f4;
+  --color-line: #d3dedf;
+  --color-ink: #181c1d;
+  --color-soft: #4d5a5c;
+  --color-teal: #006067;
+  --color-teal-dark: #00474d;
+  --color-mint: #dcefef;
+  --color-peach: #ffddb5;
+  --color-peach-ink: #4a2f0b;
+  --color-danger: #a3271d;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
